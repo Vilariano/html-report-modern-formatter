@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Testes</title>
+  <style>
+    body{margin:0;font-family:"Inter",sans-serif;background:#f5f7fa;color:#333}
+    header{background:#1d3557;color:#fff;padding:1rem;position:sticky;top:0;z-index:10;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+    header h1{margin:0;font-size:1.5rem}
+    .feature_description{color:#1d3557;white-space:pre-line}
+    .summary{display:flex;gap:1rem;margin:1rem;flex-wrap:wrap}
+    .card{flex:1;background:#fff;border-radius:8px;padding:1rem;box-shadow:0 2px 6px rgba(0,0,0,.1);text-align:center;min-width:150px}
+    .card h2{margin:0;font-size:1.2rem}
+    .card p{margin:.25rem 0;font-size:1rem}
+    section.feature{margin:1rem;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);padding:1rem}
+    section.feature h2{margin-top:0;color:#1d3557}
+    .scenario{margin-top:1rem;padding:1rem;border-left:4px solid #457b9d;background:#f9fafc;border-radius:4px}
+    .scenario h3{margin-top:0;color:#457b9d}
+    .scenario[data-status="SKIPPED"]{background:#F2F202;color:#000}
+    .scenario[data-status="ERROR"]{background:#ffcccc;color:#000}
+    .steps{list-style:none;padding:0;margin:0}
+    .steps li{padding:.5rem;margin:.25rem 0;border-radius:4px}
+    .steps li[data-status="PASSED"]{background:#fff;color:#4cff4c;font-weight:bold}
+    .steps li[data-status="FAILED"]{background:#fff;color:#F22A02;font-weight:bold}
+    .steps li[data-status="SKIPPED"]{background:#fff;color:#555;font-weight:bold}
+    .steps li[data-status="ERROR"]{background:#fff;color:#F22A02;font-weight:bold}
+    footer{text-align:center;padding:1rem;margin-top:2rem;font-size:.9rem;color:#777}
+    @media(prefers-color-scheme:dark){
+      body{background:#1d1d26;color:#eee}
+      header{background:#0d1b2a}
+      .card,.feature{background:#2b2d42;color:#eee}
+      .scenario{background:#3a3a3a}
+      .scenario[data-status="SKIPPED"]{background:#F2F202;color:#000}
+      .scenario[data-status="ERROR"]{background:#ff6666;color:#000}
+      footer{color:#aaa}
+    }
+    .chart-container{width:500px;margin:1rem auto}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 Relatório de Testes Automatizados</h1>
+    <p>Executado em {{ execution_date }} | Tempo total: {{ execution_time }}</p>
+  </header>
+
+  <div class="summary">
+    <div class="card">
+      <h2>✅ Passaram</h2>
+      <p>{{ stats.passed }}</p>
+    </div>
+    <div class="card">
+      <h2>❌ Falharam</h2>
+      <p>{{ stats.failed }}</p>
+    </div>
+    <div class="card">
+      <h2>⏭ Ignorados</h2>
+      <p>{{ stats.skipped }}</p>
+    </div>
+    <div class="card">
+      <h2>⚠️ Erros</h2>
+      <p>{{ stats.error }}</p>
+    </div>
+    <div class="card">
+      <h2>📊 Total</h2>
+      <p>{{ stats.total }}</p>
+    </div>
+  </div>
+
+  <!-- Gráfico em Pizza -->
+  <div class="chart-container">
+    <canvas id="statusChart"></canvas>
+  </div>
+  <script>
+    const ctx = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Passaram', 'Falharam', 'Ignorados', 'Erros'],
+        datasets: [{
+          data: [{{ stats.passed }}, {{ stats.failed }}, {{ stats.skipped }}, {{ stats.error }}],
+          backgroundColor: ['#4cff4c', '#F22A02', '#F2F202', '#ff6666']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: true, text: 'Distribuição dos Cenários' }
+        }
+      }
+    });
+  </script>
+
+  {% for feature in data %}
+  <section class="feature">
+    <h2>📁 Feature: {{ feature.name }}</h2>
+    <p class="feature_description">{{ feature.description }}</p>
+    {% for scenario in feature.scenarios %}
+    <div class="scenario" data-status="{{ scenario.status }}">
+      <h3>🎯 Cenário: {{ scenario.name }}</h3>
+      <ul class="steps">
+        {% for step in scenario.steps %}
+        <li data-status="{{ step.status }}">
+          <div>
+            <strong>{{ step.keyword }}</strong> {{ step.name }}
+          </div>
+          {% if step.screenshot %}
+            <div style="margin-top:8px;">
+              <a href="{{ step.screenshot }}" target="_blank">
+                <img src="{{ step.screenshot }}" alt="Screenshot" style="max-width:400px;border:1px solid #ccc;">
+              </a>
+              <p style="font-size:0.85rem;color:#555;">Clique na imagem para expandir</p>
+            </div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <footer>
+    <p>Desenvolvido por <a href="https://github.com/Vilariano">Quality Software Naldo</a> ©</p>
+  </footer>
+</body>
+</html>
