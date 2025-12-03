@@ -1,5 +1,0 @@
-[behave.formatter]
-modern_html = html_report_modern_formatter.behave_formatter:ModernHTMLFormatter
-
-[pytest11]
-modern_html = html_report_modern_formatter.pytest_plugin

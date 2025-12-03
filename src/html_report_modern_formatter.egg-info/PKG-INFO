@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: html-report-modern-formatter
-Version: 0.1.0
-Requires-Dist: behave
-Requires-Dist: pytest
-Requires-Dist: jinja2
-Dynamic: requires-dist

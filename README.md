@@ -1,5 +1,7 @@
 # html-report-modern-formatter
 
+
+
 Um formatter moderno em HTML para [Behave](https://behave.readthedocs.io/en/stable/), que gera relatórios interativos e visuais dos cenários BDD.
 
 ## ✨ Recursos

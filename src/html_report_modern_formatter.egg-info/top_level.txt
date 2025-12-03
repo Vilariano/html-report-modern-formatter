@@ -1,1 +1,0 @@
-html_report_modern_formatter
