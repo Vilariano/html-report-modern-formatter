@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="html-report-modern-formatter",
-    version="0.1.0",
+    version="0.1.2",
     description="Modern HTML formatter for Behave BDD reports",
     author="Agnaldo Vilariano",
     author_email="aejvilariano128@gmai.com",
